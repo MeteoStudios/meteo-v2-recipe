@@ -73,6 +73,7 @@ Config.moverKinds = {
     One entry per map we take over.
     resource    - the map resource, nothing loads unless it runs
     ownLoader   - setting in one of its files that must be false (or an empty table with empty = true), so the two never both load it
+                  patch = true empties that table in their file on boot, so the customer never has to
     conflicts   - resources stopped (or warned about) while this runs
     ipls        - loaded while a player is near the probe
     sets        - interior sets: active is switched on, the other options off. false hides them all
@@ -80,31 +81,10 @@ Config.moverKinds = {
     movers      - animated props: kind, prop spot and heading, collision from (closed) and to (open), interaction zone
 --]]
 Config.maps = {
-    mrpd = {
-        label = 'Prompt MRPD',
-        resource = 'prompt_mrpd',
-        ownLoader = { file = 'config.lua', key = 'Standalone.enabled' },
-        conflicts = { 'prompt_mrpd_scripts' },
-        ipls = {
-            { ipl = 'prompt_mrpd_milo_', probe = vec3(455.907745, -999.011841, 27.4721947) },
-            { ipl = 'tuco_mrpd_int', probe = vec3(442.90274, -991.2584, 40.315834) },
-        },
-        sets = {
-            -- briefing room: desks or chairs
-            { probe = vec3(455.907745, -999.011841, 27.4721947), options = { 'briefingroomdesks', 'briefingroomchairs' }, active = 'briefingroomdesks' },
-            -- gym furniture
-            { probe = vec3(449.8008, -988.727051, 26.10148), options = { 'gym' }, active = 'gym' },
-            -- training: killhouse or cqb
-            { probe = vec3(449.8008, -988.727051, 26.10148), options = { 'solo_train', 'team_train' }, active = 'solo_train' },
-            -- static elevators
-            { probe = vec3(444.900818, -990.149963, 31.2896633), options = { 'lifts' }, active = 'lifts' },
-        },
-    },
-
     sandy = {
         label = 'Prompt Sandy Mechanic',
         resource = 'prompt_sandy_mechanic',
-        ownLoader = { file = 'config.lua', key = 'Props', empty = true },
+        ownLoader = { file = 'config.lua', key = 'Props', empty = true, patch = true },
         jobs = { 'mechanic' },
         sets = {
             -- static lifts and doors, ours replace them

@@ -1,6 +1,6 @@
 # Meteo V2 Package - txAdmin Recipe
 
-Deploys the [Meteo Studios V2 package](https://meteostudios.net/meteo-v2-package) with txAdmin. Version v2.12.0.
+Deploys the [Meteo Studios V2 package](https://meteostudios.net/meteo-v2-package) with txAdmin. Version v2.13.0.
 
 Don't have the package yet? Get it at https://meteostudios.net/meteo-v2-package
 

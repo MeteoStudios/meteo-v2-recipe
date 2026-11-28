@@ -1621,6 +1621,15 @@ CREATE TABLE IF NOT EXISTS `meteo_mechanic_orders` (
   UNIQUE KEY `order_id` (`order_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE IF NOT EXISTS `meteo_miningjob` (
+  `citizenid` varchar(50) NOT NULL,
+  `xp` int NOT NULL DEFAULT 0,
+  `total_rocks` int NOT NULL DEFAULT 0,
+  `total_ore` int NOT NULL DEFAULT 0,
+  `total_earned` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`citizenid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE IF NOT EXISTS `meteo_organization_logs` (
   `id` int NOT NULL AUTO_INCREMENT,
   `org_id` int NOT NULL,
@@ -2348,6 +2357,7 @@ CREATE TABLE IF NOT EXISTS `player_vehicles` (
   `nitrous` tinyint NOT NULL DEFAULT 0,
   `trunk` longtext DEFAULT NULL,
   `glovebox` longtext DEFAULT NULL,
+  `coords` text DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `plate` (`plate`),
   KEY `citizenid` (`citizenid`),

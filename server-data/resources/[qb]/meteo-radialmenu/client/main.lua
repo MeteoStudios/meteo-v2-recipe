@@ -127,6 +127,7 @@ local function SetupJobMenu()
     if PlayerData.job.type == 'leo' then JobInteractionCheck = 'police' end
     local JobMenu = {
         id = 'jobinteractions',
+        order = 10,
         title = 'Work',
         icon = 'work',
         items = {}
@@ -187,6 +188,7 @@ local function SetupVehicleMenu()
         if inVehicle then
             controls = {
                 id = 'vehicle-controls',
+                order = 20,
                 title = 'Vehicle',
                 icon = 'directions_car',
                 type = 'client',
@@ -196,6 +198,7 @@ local function SetupVehicleMenu()
 
             hazards = {
                 id = 'vehicle-hazards',
+                order = 30,
                 title = 'Toggle Hazard Lights',
                 icon = 'emergency',
                 type = 'client',
@@ -206,6 +209,7 @@ local function SetupVehicleMenu()
             if hasVehicleKeys(vehicle) then
                 giveKeys = {
                     id = 'vehicle-givekeys',
+                    order = 40,
                     title = 'Give Keys',
                     icon = 'key',
                     type = 'command',
@@ -216,6 +220,7 @@ local function SetupVehicleMenu()
         elseif not IsVehicleOnAllWheels(vehicle) then
             flip = {
                 id = 'vehicle-flip',
+                order = 50,
                 title = 'Flip Vehicle',
                 icon = 'build',
                 type = 'client',
@@ -276,16 +281,19 @@ local function SetupRadialMenu()
         SetupSubItems()
         FinalMenuItems = deepcopy(Config.MenuItems)
 
-        -- Sort dynamic menu items by index to maintain consistent order
-        local sortedKeys = {}
-        for k in pairs(DynamicMenuItems) do
-            table.insert(sortedKeys, k)
+        -- slot ids change on re-add, sort by order then id
+        local dynamic = {}
+        for _, item in pairs(DynamicMenuItems) do
+            dynamic[#dynamic + 1] = item
         end
-        table.sort(sortedKeys)
+        table.sort(dynamic, function(a, b)
+            local orderA, orderB = a.order or 100, b.order or 100
+            if orderA ~= orderB then return orderA < orderB end
+            return tostring(a.id or a.title) < tostring(b.id or b.title)
+        end)
 
-        -- Add dynamic items in sorted order
-        for _, k in ipairs(sortedKeys) do
-            FinalMenuItems[#FinalMenuItems + 1] = DynamicMenuItems[k]
+        for i = 1, #dynamic do
+            FinalMenuItems[#FinalMenuItems + 1] = dynamic[i]
         end
     end
 end
