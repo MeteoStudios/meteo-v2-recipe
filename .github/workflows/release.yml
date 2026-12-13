@@ -49,7 +49,7 @@ jobs:
           sed -i '1i USE `meteov2`;\n' meteov2data.sql
           cd ../..
           # One zip per game, its cfg becomes server.cfg
-          for game in legacy; do
+          for game in legacy enhanced; do
             cp -r full "full-$game"
             mv "full-$game/server-data/server.$game.cfg" "full-$game/server-data/server.cfg"
             rm -f full-$game/server-data/server.*.cfg
@@ -67,5 +67,5 @@ jobs:
               [ -f "out/$a" ] || gh release delete-asset "$TAG" "$a" -y
             done
           else
-            gh release create "$TAG" out/* --title "Meteo V2 Package $TAG" --notes "txAdmin downloads base.zip, shells.zip, shells-enhanced.zip, assets.zip, images.zip. meteo-v2-package-legacy.zip (GTA V Legacy) is the whole server for a manual install, see the README."
+            gh release create "$TAG" out/* --title "Meteo V2 Package $TAG" --notes "txAdmin downloads base.zip, shells.zip, shells-enhanced.zip, assets.zip, images.zip. meteo-v2-package-legacy.zip (GTA V Legacy) and meteo-v2-package-enhanced.zip (GTA V Enhanced) are the whole server for a manual install, see the README."
           fi

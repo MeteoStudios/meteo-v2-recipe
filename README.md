@@ -12,6 +12,7 @@ the Meteo V2 maps package from Prompt Studio: https://store.prompt-mods.com/stor
 1. In txAdmin's setup, pick **Remote URL Template**.
 2. Paste the recipe URL for your game:
    - **GTA V Legacy:** `https://raw.githubusercontent.com/MeteoStudios/meteo-v2-recipe/main/recipe.yaml`
+   - **GTA V Enhanced:** `https://raw.githubusercontent.com/MeteoStudios/meteo-v2-recipe/main/recipe-enhanced.yaml`
 3. Fill in your license key and database details and run the deployer.
 
 ## Manual install
@@ -20,6 +21,7 @@ If the txAdmin recipe fails, download the zip for your game from the
 [latest release](https://github.com/MeteoStudios/meteo-v2-recipe/releases/latest) instead:
 
 - **GTA V Legacy:** `meteo-v2-package-legacy.zip`
+- **GTA V Enhanced:** `meteo-v2-package-enhanced.zip`
 
 1. Extract it and use `server-data` as your server folder.
 2. Import `database/meteov2.sql`, then `database/meteov2data.sql`. They create
