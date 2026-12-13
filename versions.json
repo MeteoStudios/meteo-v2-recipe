@@ -10,6 +10,6 @@
     {"version": "2.11.1", "critical": false, "message": "Minor update. Added Slovenian language support, dynamic furnishing doors, and multiple fixes and improvements."},
     {"version": "2.12.0", "critical": true, "message": "Major update, a fresh install is required. Rebuilt phone, rewritten properties with apartments merged in, new casino, new banking with shared accounts, mayor managed taxes, new tow system, vehicle controls, meter robbery, pawnshop orders, hustling job, in-game image studio, in-game creators and presets across all scripts, reworked HUD, buffs, perks, dispatch in the MDT, fishing and more."},
     {"version": "2.13.0", "critical": true, "message": "Major update. New ATM robbery, a new mining job with a smelter, a 3D printer and rebalanced crafting, a reworked chop shop with a drill minigame, clothing locked to jobs and orgs, personal mechanic lockers, Benny's plate styles, a cfg setup checker, plus multiple fixes and optimizations."},
-    {"version": "2.14.0", "critical": true, "message": "Major update. House robbery checklist in the phone Tasks app, house robbery guards and room fixes, plus multiple fixes and optimizations."}
+    {"version": "2.14.0", "critical": true, "message": "Major update. FiveM Enhanced support, a new Tasks app in the phone, house robbery progress in the phone, improved spike strips and appearance UI, plus multiple fixes and optimizations."}
   ]
 }
